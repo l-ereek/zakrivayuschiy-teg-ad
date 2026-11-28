@@ -10,7 +10,376 @@
 
 */
 
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 38px;
+  min-width: 130px;
+  background-color: var(--bg);
+
+  font-family: var(--decor-font);
+  font-size: 14px;
+  text-align: center;
+
+  border: none;
+  outline: var(--outline);
+
+  cursor: pointer;
+
+  transition: box-shadow 0.3s ease;
+}
+
+.button:focus-visible {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
 .page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-family: var(--main-font), sans-serif;
+  font-size: 18px;
+  font-variation-settings: "wght"var(--regular);
+
   min-inline-size: 320px;
   min-block-size: 100dvb;
+
+  background-image: url('../images/background.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--bg);
+
+  max-inline-size: 700px;
+  inline-size: 100%;
+  block-size: clamp(20.438rem, 3.85vw + 19.535rem, 23rem);
+  margin: 100px 0;
+
+  outline: var(--outline);
+}
+
+.header__title, .header__subtitle {
+  font-family: var(--decor-font);
+}
+
+.header__title {
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+}
+
+.header__subtitle {
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+  font-style: Regular;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+
+  max-inline-size: 700px;
+  inline-size: 100%;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+.post__header {
+  outline: var(--outline);
+  padding: 2px 10px;
+}
+
+.post__title {
+  font-variation-settings: "wght"var(--bold);
+}
+
+.post__image-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  max-height: 700px;
+
+  outline: var(--outline);
+}
+
+.post__image-wrapper::before {
+  content: "</HTML>";
+  position: absolute;
+  opacity: 50%;
+  top: 25px;
+  right: clamp(0.813rem, 1.127vw + 0.548rem, 1.563rem);
+
+  font-family: var(--decor-font);
+  font-size: 14px;
+  line-height: 100%;
+
+  -webkit-text-stroke: 2px #fff;
+  paint-order: stroke fill;
+}
+
+.post__image {
+  width: 100%;
+  height: 100%;
+}
+
+.post__content {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 25px;
+
+  padding: 25px;
+
+  outline: var(--outline);
+}
+
+.post__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.post__buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.card__like-button {
+  position: relative;
+  padding: 0;
+  background-color: #fff;
+  cursor: pointer;
+  inline-size: 130px;
+  block-size: 38px;
+}
+
+.card__like-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  transition-duration: 0.5s;
+  transition-timing-function: ease-in-out;
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 0;
+}
+
+.card__like-button:hover::after {
+  transform: scale(1);
+}
+
+.card__like-button:hover .button__text {
+  color: #fff;
+}
+
+.button__text {
+  transition: color .3s ease-in;
+  position: relative;
+  z-index: 1;
+}
+
+.card__like-button:focus {
+  box-shadow: 2px 2px 0 0 #000;
+  outline: none;
+}
+
+.card__like-button:focus-visible {
+  box-shadow: 2px 2px 0 0 #000;
+  transition-duration: 0.3s;
+}
+
+.card__icon-button {
+  display: flex;
+  align-items: center;
+  border: 2px solid transparent;
+  padding: 0.5px 0;
+  background: transparent;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border: 2px solid #000;
+  transition: 0.3s ease;
+}
+
+.like-icon {
+  cursor: pointer;
+}
+
+.sparks {
+  opacity: 0;
+  fill: var(--sparks-color);
+}
+
+.core {
+  fill: transparent;
+  transition: 0.3s;
+}
+
+.main-body {
+  fill: transparent;
+  transition: 0.3s;
+}
+
+.like-icon:hover .core {
+  fill: #000;
+}
+
+.like-icon:not(:hover) .core {
+  transition-delay: 0.03s;
+}
+
+.like-icon:hover .main-body {
+  fill: #000;
+  transition-delay: 0.05s;
+}
+
+.like-icon:not(:hover) .main-body {
+  transition: 0.3s;
+}
+
+.like-icon:active .core {
+  fill: var(--sparks-color);
+}
+
+.like-icon:active .main-body {
+  fill: var(--sparks-color);
+  transition-delay: 0.05s;
+}
+
+.like-icon.is-liked .core {
+  fill: var(--sparks-color);
+}
+
+.like-icon.is-liked .main-body {
+  fill: var(--sparks-color);
+  transition-delay: 0.05s;
+}
+
+.like-icon.is-liked .contour {
+  fill: var(--sparks-color);
+  transition: 0.3s;
+  transition-delay: 0.06s;
+}
+
+.like-icon.is-liked {
+  transition-delay: 0.1s;
+  transform-origin: center;
+  animation: heart 0.3s ease-in alternate;
+}
+
+.like-icon.is-liked .sparks {
+  transition-delay: 0.3s;
+  animation: sparks 0.3s ease-in alternate;
+}
+
+.like-icon .contour {
+  fill: #000;
+  transition: 0.1s;
+}
+
+.filter-1 {
+  filter: brightness(0.7);
+}
+
+.filter-2 {
+  filter: grayscale(50%);
+}
+
+.filter-3 {
+  filter: opacity(25%);
+}
+
+.filter-4 {
+  filter: sepia(60%);
+}
+
+.filter-5 {
+  filter: blur(5px);
+}
+
+.filter-6 {
+  filter: contrast(200%);
+}
+
+.filter-7 {
+  filter: contrast(175%) brightness(199%);
+}
+
+.filter-8 {
+  filter: saturate(2.2);
+}
+
+.save-button {
+  width: clamp(19.125rem, 2.723vw + 18.487rem, 20.938rem);
+  height: 50px;
+
+  font-size: 14px;
+
+  margin-bottom: 100px;
+}
+
+.modal {
+  max-width: 353px;
+  padding: 30px;
+}
+
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.75)
+}
+
+.modal__content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  font-family: var(--decor-font);
+  font-size: 14px;
+  line-height: 150%;
+  text-transform: uppercase;
+
+  padding-bottom: 30px;
+}
+
+.modal__floppy {
+  min-width: 39px;
+  height: 39px;
+}
+
+.modal__button {
+  width: 100%;
+  text-transform: uppercase;
+}
+
+@media (width <=375px) {
+  .save-button {
+    flex-direction: column;
+    height: auto;
+    padding: 15px 20px;
+  }
 }
